@@ -21,3 +21,5 @@ frontend/coverage/
 *.iml
 .DS_Store
 Thumbs.db
+
+.vs/
