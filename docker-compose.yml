@@ -53,13 +53,14 @@ services:
       redis:
         condition: service_healthy
     environment:
-      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      SPRING_PROFILES_ACTIVE: ${DOCKER_SPRING_PROFILE:-prod}
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-careerconnect}
       DB_USERNAME: ${POSTGRES_USER:-careerconnect}
       DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       REDIS_ENABLED: "true"
       REDIS_HOST: redis
       REDIS_PORT: 6379
+      REDIS_SSL: "false"
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32 chars) in .env}
       TRUST_FORWARDED_HEADERS: "true"
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
