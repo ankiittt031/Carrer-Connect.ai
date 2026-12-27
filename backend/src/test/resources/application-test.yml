@@ -1,0 +1,36 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:careerconnect_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  flyway:
+    enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+app:
+  jwt:
+    secret: test-jwt-secret-key-for-automated-integration-tests-minimum-256-bits
+    access-token-expiration-ms: 900000
+    refresh-token-expiration-ms: 604800000
+  redis:
+    enabled: false
+  mail:
+    enabled: false
+  rate-limit:
+    enabled: false
+  seed:
+    enabled: false
+  storage:
+    upload-dir: ./target/test-uploads
+
+logging:
+  level:
+    com.careerconnect: INFO

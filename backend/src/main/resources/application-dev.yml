@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/careerconnect}
+    username: ${DB_USERNAME:careerconnect}
+    password: ${DB_PASSWORD:careerconnect}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+
+app:
+  jwt:
+    # Dev-only fallback secret; always override via JWT_SECRET env var in staging/production.
+    secret: ${JWT_SECRET:careerconnect-local-dev-jwt-secret-key-must-be-at-least-256-bits-long}
+  redis:
+    enabled: ${REDIS_ENABLED:false}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+  seed:
+    enabled: ${SEED_DEMO_DATA:true}
+
+logging:
+  level:
+    com.careerconnect: DEBUG
+    org.springframework.security: INFO
